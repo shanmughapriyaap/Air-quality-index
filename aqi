@@ -1,0 +1,42 @@
+#include <stdio.h>
+
+// Function to classify pollution severity based on standard AQI brackets
+void print_severity(int aqi) {
+    if (aqi <= 50) printf("Good");
+    else if (aqi <= 100) printf("Moderate");
+    else if (aqi <= 200) printf("Unhealthy");
+    else if (aqi <= 300) printf("Very Unhealthy");
+    else printf("Hazardous");
+}
+
+int main() {
+    // Mock daily AQI data tracking a severe pollution event
+    int aqi_readings[] = {150, 210, 315, 420, 390, 280, 190};
+    int num_days = sizeof(aqi_readings) / sizeof(aqi_readings[0]);
+    
+    int sum = 0;
+    int peak_aqi = aqi_readings[0];
+
+    printf("--- Environmental AQI Analyzer ---\n\n");
+
+    // Iterate through the array to aggregate data
+    for (int i = 0; i < num_days; i++) {
+        sum += aqi_readings[i];
+        
+        // Track the maximum value
+        if (aqi_readings[i] > peak_aqi) {
+            peak_aqi = aqi_readings[i];
+        }
+        
+        printf("Day %d | AQI: %3d | Status: ", i + 1, aqi_readings[i]);
+        print_severity(aqi_readings[i]);
+        printf("\n");
+    }
+
+    // Calculate and output the statistical summary
+    printf("\n--- Weekly Summary ---\n");
+    printf("Average AQI: %d\n", sum / num_days);
+    printf("Peak AQI: %d\n", peak_aqi);
+
+    return 0;
+}
