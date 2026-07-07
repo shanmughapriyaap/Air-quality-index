@@ -10,7 +10,7 @@ void print_severity(int aqi) {
 }
 
 int main() {
-    // Mock daily AQI data tracking a severe pollution event
+    
     int aqi_readings[] = {150, 210, 315, 420, 390, 280, 190};
     int num_days = sizeof(aqi_readings) / sizeof(aqi_readings[0]);
     
